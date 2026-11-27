@@ -1,24 +1,10 @@
-<p align="center"><img src="public/img/scraft-icon.png" width="84" alt="S-Craft Tools logo"></p>
+# S-Craft Tools
 
-<h1 align="center">S-Craft Tools</h1>
+[![S-Craft Tools. Tools for your browser.](public/img/web-toolkit-banner.png)](https://s-creator01.github.io/s-craft-tools/)
 
-<p align="center"><strong>Simple everyday tools. Your files stay on your device.</strong><br>PDF, image, audio, video, text, time and number tools.</p>
+Free, open-source tools for working with PDFs, images, audio, video, text, dates, and numbers. The hosted tools process your files in your browser.
 
-[![S-Craft Tools banner showing Classic UI, Glass UI, and Android UI](docs/assets/scraft-tools-hero-4k.png)](docs/assets/scraft-tools-hero-4k.png)
-
-*Illustration of the Classic interface and proposed Glass and Android designs.*
-
-## Download
-
-| Platform | Status |
-| --- | --- |
-| Website | Awaiting launch |
-| Android app | Coming soon |
-| iOS app | Planned |
-
-The website and future apps are not available to download from this table yet. See [Run locally from source](#run-locally-from-source) to try the current project.
-
----
+**[Open S-Craft Tools](https://s-creator01.github.io/s-craft-tools/)** · [Run locally](#run-locally-from-source) · [Report an issue](https://github.com/s-creator01/s-craft-tools/issues)
 
 ## Overview
 
@@ -132,7 +118,6 @@ S-Craft Tools/
 ├── THIRD_PARTY_NOTICES.md    # Open-source licenses & legal attributions
 ├── README.md                 # Setup, launch, stop & usage instructions
 ├── SAFETY.md                 # Review and publishing instructions
-├── android/                 # Android app — Coming soon (planned)
 ├── public/                  # Website
 │   ├── index.html            # Approved responsive seven-category web app
 │   ├── css/
@@ -174,9 +159,9 @@ The website build generates the FFmpeg source package at `licenses/ffmpeg-core/s
 
 ## Translations and contributing
 
-English is currently the only available interface language. To help translate, open a translation issue after the repository becomes public with the language, the English text, your translation and where it appears. Please keep placeholders and technical units intact. See the existing [contribution and translation guide](CONTRIBUTING.md).
+English is currently the only available interface language. To help translate, open a translation issue with the language, the English text, your translation and where it appears. Please keep placeholders and technical units intact. See the existing [contribution and translation guide](CONTRIBUTING.md).
 
-To report a bug, include the device, browser, steps to reproduce and what you expected. To propose an improvement, describe the problem and your idea. Please use sample files rather than personal documents. After launch, use [GitHub Issues](https://github.com/s-creator01/s-craft-tools/issues) and link a pull request if you contribute a fix.
+To report a bug, include the device, browser, steps to reproduce and what you expected. To propose an improvement, describe the problem and your idea. Please use sample files rather than personal documents. Use [GitHub Issues](https://github.com/s-creator01/s-craft-tools/issues) and link a pull request if you contribute a fix.
 
 ## Inspiration and third-party work
 
@@ -194,20 +179,8 @@ The exact origin of some PDF and image functions is still being reviewed. Licens
 
 ## Support
 
-If S-Craft Tools helps you, you can support its development with Buy Me a Coffee. The iOS app is planned and development has yet to start. Contributions can help cover the costs of getting the iOS version started.
+If S-Craft Tools helps you, you can [support its development with Buy Me a Coffee](https://buymeacoffee.com/screator01).
 
 [![Buy Me a Coffee](docs/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/screator01)
 
 <a href="https://buymeacoffee.com/screator01"><img src="public/img/buy-me-a-coffee-qr.png" width="150" alt="Scan the Buy Me a Coffee QR code for S-Craft Tools"></a>
-
-## Star history
-
-This placeholder will be replaced with the date-based cumulative GitHub star chart when the repository is public.
-
-![Star history placeholder: public data will appear after launch](docs/assets/star-history-placeholder.svg)
-
-[View star history after launch](https://star-history.com/#s-creator01/s-craft-tools&Date)
-
-<!-- After the repository is public, replace the placeholder above with the token-free chart:
-[![Star History Chart](https://api.star-history.com/svg?repos=s-creator01/s-craft-tools&type=Date)](https://star-history.com/#s-creator01/s-craft-tools&Date)
--->

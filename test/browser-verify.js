@@ -200,9 +200,12 @@ async function runBrowserVerification() {
       console.log('Console errors captured during load:', consoleErrors);
     }
 
-    const navCounts = await evaluate(`({buttons:document.querySelectorAll('#sideNav .side-btn').length,categories:Array.from(document.querySelectorAll('#sideNav .side-btn')).filter(button=>button.textContent.includes('Tools')).length,favorites:Array.from(document.querySelectorAll('#sideNav .side-btn')).some(button=>button.textContent.trim()==='Favorites'),quickAccess:!!document.getElementById('quickAccessTools')})`);
-    console.log(`  ✓ Side navigation categories count: ${navCounts.categories} plus Favorites; Quick Access rendered`);
-    if (navCounts.categories !== 7 || navCounts.buttons !== 8 || !navCounts.favorites || !navCounts.quickAccess) throw new Error('Expected seven categories, a Favorites entry, and Quick Access');
+    const nav = await evaluate(`[...document.querySelectorAll('#sideNav .side-btn')].map(button => button.textContent.trim())`);
+    const expectedNav = ['All Tools', 'PDF Tools', 'Image Tools', 'Text Tools', 'Video Tools', 'Audio Tools', 'Time Tools', 'Number Tools', 'Favorites'];
+    if (JSON.stringify(nav) !== JSON.stringify(expectedNav) || !(await evaluate("!!document.getElementById('quickAccessTools')"))) {
+      throw new Error(`Expected All Tools, seven categories, Favorites, and Quick Access. Found: ${nav.join(', ')}`);
+    }
+    console.log('  ✓ Side navigation includes All Tools, seven categories, and Favorites; Quick Access rendered');
 
     const activeCategory = await evaluate(`document.getElementById('categoryTitle').textContent.trim()`);
     console.log(`  ✓ Initial Category: "${activeCategory}"`);

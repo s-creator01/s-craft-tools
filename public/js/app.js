@@ -154,6 +154,7 @@ function saveUiPreferences() {
 // DOM Elements
 const sideNav = document.getElementById('sideNav');
 const categoryTitle = document.getElementById('categoryTitle');
+const toolCount = document.getElementById('toolCount');
 const categoryDesc = document.getElementById('categoryDesc');
 const categoryIconWrap = document.getElementById('categoryIcon');
 const toolsGrid = document.getElementById('toolsGrid');
@@ -188,18 +189,27 @@ export function initApp() {
 
 // Render Sidebar Navigation
 function renderSideNav() {
-  sideNav.innerHTML = '<div class="eyebrow">CATEGORIES</div>';
-  const favoriteButton = document.createElement('button');
-  favoriteButton.className = `side-btn ${state.activeCategory === 'Favorites' ? 'active' : ''}`;
-  favoriteButton.innerHTML = `${getIcon('star', 18)}<span>Favorites</span>`;
-  favoriteButton.addEventListener('click', () => selectCategory('Favorites'));
-  sideNav.appendChild(favoriteButton);
-  CATEGORIES.forEach(cat => {
-    const btn = document.createElement('button');
-    btn.className = `side-btn ${cat.id === state.activeCategory ? 'active' : ''}`;
-    btn.innerHTML = `${getIcon(cat.icon, 18)}<span>${cat.label}</span>`;
-    btn.addEventListener('click', () => selectCategory(cat.id));
-    sideNav.appendChild(btn);
+  const categories = [
+    { id: 'All', label: 'All Tools', icon: 'common' },
+    ...CATEGORIES,
+    { id: 'Favorites', label: 'Favorites', icon: 'star' },
+  ];
+  sideNav.replaceChildren();
+  categories.forEach(category => {
+    const button = document.createElement('button');
+    const active = category.id === state.activeCategory;
+    button.className = active ? 'side-btn active' : 'side-btn';
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(active));
+    button.innerHTML = `${getIcon(category.icon, 18)}<span>${category.label}</span>`;
+    button.addEventListener('click', () => {
+      const hadFocus = document.activeElement === button;
+      const scrollLeft = sideNav.scrollLeft;
+      selectCategory(category.id);
+      sideNav.scrollLeft = scrollLeft;
+      if (hadFocus) sideNav.querySelector('.side-btn.active').focus({ preventScroll: true });
+    });
+    sideNav.appendChild(button);
   });
 }
 
@@ -214,7 +224,7 @@ function selectCategory(category) {
 // Render Tools Grid for Active Category
 function renderCategoryView() {
   const cat = state.activeCategory === 'All'
-    ? { label: 'All Tools', desc: 'Browse every tool in S-Craft Tools', icon: 'common' }
+    ? { label: 'All Tools', desc: 'PDF, image, video, audio and everyday tools for your browser.', icon: 'common' }
     : CATEGORIES.find(c => c.id === state.activeCategory) || { label: 'Favorites', desc: 'Your saved tools in one place', icon: 'star' };
   categoryTitle.textContent = cat.label;
   categoryDesc.textContent = cat.desc;
@@ -232,6 +242,7 @@ function renderCategoryView() {
     return t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
   });
 
+  toolCount.textContent = `${tools.length} ${tools.length === 1 ? 'tool' : 'tools'}`;
   toolsGrid.innerHTML = '';
   if (tools.length === 0) {
     toolsGrid.innerHTML = state.activeCategory === 'Favorites' && !state.searchQuery
@@ -524,7 +535,7 @@ function renderImageResizeTool(zone) {
           <div class="image-control-section"><div class="image-section-title">Resize amount <strong id="resizePercentLabel">100%</strong></div><input type="range" id="resizePercent" min="10" max="200" value="100" class="image-range"><small>Set a percentage or enter exact dimensions.</small></div>
           <div class="image-control-section"><div class="image-section-title">Dimensions</div>
             <div class="segmented-control" id="resizeMode"><button class="segmented-btn active" data-val="exact">Exact</button><button class="segmented-btn" data-val="max">Fit within</button><button class="segmented-btn" data-val="original">Original</button></div>
-            <div class="image-inline-controls"><label>Width <input type="number" id="rw" class="opt-input" min="1" max="12000" value="200"></label><label>Height <input type="number" id="rh" class="opt-input" min="1" max="12000" value="230"></label><label class="toggle-label"><input type="checkbox" id="lockRatio"><span>Keep ratio</span></label></div>
+            <div class="image-inline-controls resize-dimensions"><label>Width <input type="number" id="rw" class="opt-input" min="1" max="12000" value="200"></label><label>Height <input type="number" id="rh" class="opt-input" min="1" max="12000" value="230"></label><label class="toggle-label"><input type="checkbox" id="lockRatio"><span>Keep ratio</span></label></div>
             <select id="resizeFit" class="opt-select"><option value="crop">Crop to fit</option><option value="contain">Fit with padding</option><option value="stretch">Stretch</option></select>
           </div>
           <div class="image-control-section"><div class="image-section-title">File settings</div><div class="image-inline-controls"><select id="rfmt" class="opt-select"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select><label>Max KB (optional) <input type="number" id="rtargetKb" class="opt-input" min="1" placeholder="No limit"></label></div></div>
